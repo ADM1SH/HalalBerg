@@ -39,12 +39,12 @@ export default function ScreenerPage() {
 
   return (
     <div className="flex h-full flex-col">
-      <Panel title="Equity Screener" className="h-full m-2">
+      <Panel title="Equity Screener" className="adm-ticks m-2 h-[calc(100%-1rem)]">
         <ScreenerFilters value={filters} onChange={setFilters} sectors={sectors} />
         {loading && (
-          <p className="p-3 text-[11px] text-on-surface-dim">Loading screener...</p>
+          <p className="p-3 text-small text-graphite">Loading screener...</p>
         )}
-        {error && <p className="p-3 text-[11px] text-trade-down">{error}</p>}
+        {error && <p className="p-3 text-small text-red-text">{error}</p>}
         {!loading && !error && <ScreenerTable rows={rows} />}
       </Panel>
     </div>

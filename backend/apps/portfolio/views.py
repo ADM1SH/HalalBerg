@@ -4,9 +4,10 @@ from rest_framework.views import APIView
 from apps.gold.models import MetalSpot
 from apps.gold.services import ensure_spot_fresh
 from apps.gold.views import SILVER_NISAB_GRAMS
+from apps.market.models import Quote
 from apps.market.services import ensure_quotes_fresh
 
-from .models import PortfolioAccount
+from .models import Holding, PortfolioAccount
 from .serializers import HoldingSerializer
 
 ZAKAT_RATE = 0.025
@@ -68,3 +69,42 @@ class PortfolioSummaryView(APIView):
                 "holdings": holdings_data,
             }
         )
+
+
+class HoldingCreateView(APIView):
+    def post(self, request):
+        symbol = str(request.data.get("symbol", "")).upper().strip()
+        try:
+            quote = Quote.objects.get(symbol=symbol)
+        except Quote.DoesNotExist:
+            return Response(
+                {"detail": f"Unknown or untracked symbol: {symbol}"}, status=400
+            )
+
+        try:
+            quantity = float(request.data.get("quantity"))
+            average_cost = float(request.data.get("average_cost"))
+        except (TypeError, ValueError):
+            return Response(
+                {"detail": "quantity and average_cost must be numbers"}, status=400
+            )
+        if quantity <= 0 or average_cost <= 0:
+            return Response(
+                {"detail": "quantity and average_cost must be positive"}, status=400
+            )
+
+        # ponytail: single default account, no auth yet — matches the
+        # PortfolioAccount model's existing "single default account" note.
+        account, _ = PortfolioAccount.objects.get_or_create(pk=1)
+        holding = Holding.objects.create(
+            account=account, quote=quote, quantity=quantity, average_cost=average_cost
+        )
+        return Response(HoldingSerializer(holding).data, status=201)
+
+
+class HoldingDeleteView(APIView):
+    def delete(self, request, pk):
+        deleted, _ = Holding.objects.filter(pk=pk).delete()
+        if not deleted:
+            return Response(status=404)
+        return Response(status=204)

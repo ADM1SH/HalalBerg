@@ -17,14 +17,16 @@ export function NewsTicker() {
   const track = [...headlines, ...headlines];
 
   return (
-    <div className="flex h-6 shrink-0 items-center overflow-hidden border-b border-outline-variant bg-surface-container-lowest">
-      <span className="shrink-0 bg-primary px-2 text-[10px] font-semibold uppercase tracking-wide text-background">
+    <div className="ticker-band flex h-8 shrink-0 items-center overflow-hidden border-b border-line bg-surface">
+      <span className="flex h-full shrink-0 items-center bg-ink px-3 font-mono text-label font-medium uppercase tracking-[0.06em] text-on-primary">
         Live
       </span>
       <div className="animate-ticker flex shrink-0 whitespace-nowrap">
         {track.map((item, i) => (
-          <span key={`${item.id}-${i}`} className="px-4 text-[11px] text-on-surface-dim">
-            {item.source} · {item.headline}
+          <span key={`${item.id}-${i}`} className="px-4 text-small text-graphite">
+            <span className="font-mono text-label uppercase tracking-[0.06em] text-blue">{item.source}</span>
+            {" · "}
+            {item.headline}
           </span>
         ))}
       </div>

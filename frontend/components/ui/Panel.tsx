@@ -17,12 +17,10 @@ export function Panel({
 }: PanelProps) {
   return (
     <section
-      className={`flex flex-col overflow-hidden rounded-sm border border-outline-variant bg-surface ${className}`}
+      className={`flex min-h-0 min-w-0 flex-col rounded border border-line bg-surface shadow-card ${className}`}
     >
-      <header className="flex shrink-0 items-center justify-between border-b border-outline-variant bg-surface-container-lowest px-3 py-1.5">
-        <h2 className="text-[11px] font-semibold uppercase tracking-wider text-on-surface-dim">
-          {title}
-        </h2>
+      <header className="flex min-h-11 shrink-0 flex-wrap items-center justify-between gap-2 border-b-4 border-double border-ink px-3 py-1">
+        <h2 className="adm-label">{title}</h2>
         {accessory}
       </header>
       <div className={`min-h-0 flex-1 overflow-auto ${bodyClassName}`}>

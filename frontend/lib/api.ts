@@ -21,9 +21,17 @@ async function post<TBody, TResponse>(
     signal,
   });
   if (!res.ok) {
-    throw new Error(`POST ${path} failed with ${res.status}`);
+    const detail = await res.json().catch(() => null);
+    throw new Error(detail?.detail ?? `POST ${path} failed with ${res.status}`);
   }
   return res.json() as Promise<TResponse>;
+}
+
+async function del(path: string, signal?: AbortSignal): Promise<void> {
+  const res = await fetch(`${API_BASE_URL}${path}`, { method: "DELETE", signal });
+  if (!res.ok) {
+    throw new Error(`DELETE ${path} failed with ${res.status}`);
+  }
 }
 
 export const api = {
@@ -39,6 +47,12 @@ export const api = {
   news: (signal?: AbortSignal) => get("/news/feed/", signal),
   risk: (signal?: AbortSignal) => get("/news/risk/", signal),
   portfolio: (signal?: AbortSignal) => get("/portfolio/summary/", signal),
+  addHolding: (
+    body: { symbol: string; quantity: number; average_cost: number },
+    signal?: AbortSignal
+  ) => post("/portfolio/holdings/", body, signal),
+  deleteHolding: (id: number, signal?: AbortSignal) =>
+    del(`/portfolio/holdings/${id}/`, signal),
   screener: (params: string, signal?: AbortSignal) =>
     get(`/shariah/screener/?${params}`, signal),
   efficientFrontier: <TBody, TResponse>(body: TBody, signal?: AbortSignal) =>

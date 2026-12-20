@@ -6,10 +6,10 @@ import type { RiskSignal } from "@/lib/types";
 import { Panel } from "@/components/ui/Panel";
 
 const LEVEL_COLOR: Record<RiskSignal["level"], string> = {
-  low: "text-trade-up",
-  elevated: "text-trade-neutral",
-  high: "text-trade-down",
-  critical: "text-trade-down",
+  low: "text-green",
+  elevated: "text-graphite",
+  high: "text-red-text",
+  critical: "text-red-text",
 };
 
 export function RiskSignalPanel() {
@@ -20,38 +20,38 @@ export function RiskSignalPanel() {
 
   return (
     <Panel title="Geopolitical Risk Signal" className="h-full">
-      {error && <p className="p-3 text-[11px] text-trade-down">{error}</p>}
+      {error && <p className="p-3 text-small text-red-text">{error}</p>}
       {data && (
-        <div className="flex h-full flex-col gap-2 p-3 text-[11px]">
+        <div className="flex h-full flex-col gap-2 p-3 text-small">
           <div className="flex items-baseline gap-2">
-            <span className="tabular text-2xl font-semibold text-on-surface">
+            <span className="tabular text-h2 font-medium text-ink">
               {data.escalation_score}
             </span>
-            <span className={`uppercase ${LEVEL_COLOR[data.level]}`}>
+            <span className={`font-mono text-label font-medium uppercase tracking-[0.06em] ${LEVEL_COLOR[data.level]}`}>
               {data.level}
             </span>
           </div>
-          <div className="flex flex-wrap gap-x-3 gap-y-1 text-on-surface-dim">
+          <div className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-label text-graphite">
             {Object.entries(data.categories).map(([category, count]) => (
               <span key={category}>
                 {category} {count}
               </span>
             ))}
           </div>
-          <ul className="min-h-0 flex-1 divide-y divide-outline-variant overflow-auto">
+          <ul className="min-h-0 flex-1 divide-y divide-line overflow-auto">
             {data.top_signals.map((signal) => (
-              <li key={signal.headline} className="py-1.5 text-on-surface">
+              <li key={signal.headline} className="py-1.5 text-ink">
                 {signal.headline}
               </li>
             ))}
           </ul>
-          <p className="shrink-0 text-[10px] text-outline">
+          <p className="shrink-0 text-label text-graphite">
             Signal concept inspired by{" "}
             <a
               href="https://github.com/koala73/worldmonitor"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline"
+              className="text-blue underline"
             >
               World Monitor
             </a>{" "}

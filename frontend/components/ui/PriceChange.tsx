@@ -10,10 +10,10 @@ export function PriceChange({
   const isUp = change > 0;
   const isFlat = change === 0;
   const color = isFlat
-    ? "text-trade-neutral"
+    ? "text-graphite"
     : isUp
-      ? "text-trade-up"
-      : "text-trade-down";
+      ? "text-green"
+      : "text-red-text";
   const sign = isUp ? "+" : "";
 
   return (

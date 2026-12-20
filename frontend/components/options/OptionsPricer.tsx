@@ -41,7 +41,7 @@ export function OptionsPricer() {
   return (
     <div className="grid h-full grid-cols-1 gap-2 p-2 md:grid-cols-2">
       <Panel title="Black-Scholes Inputs (FinancePy)">
-        <div className="grid grid-cols-2 gap-3 p-3 text-[11px]">
+        <div className="grid grid-cols-2 gap-3 p-3 text-small">
           <Field
             label="Spot Price"
             value={form.spot_price}
@@ -70,23 +70,23 @@ export function OptionsPricer() {
             step={0.01}
             onChange={(v) => update("volatility", v)}
           />
-          <div>
-            <label className="mb-1 block text-on-surface-dim">Option Type</label>
+          <label className="block">
+            <span className="adm-label mb-1 block">Option Type</span>
             <select
               value={form.option_type}
               onChange={(e) => update("option_type", e.target.value)}
-              className="w-full rounded-sm border border-outline bg-surface px-2 py-1 text-on-surface focus:border-primary focus:outline-none"
+              className="h-11 w-full rounded-input border-[1.5px] border-ink bg-surface px-3 text-ink"
             >
               <option value="call">Call</option>
               <option value="put">Put</option>
             </select>
-          </div>
+          </label>
         </div>
         <div className="p-3">
           <button
             onClick={price}
             disabled={loading}
-            className="rounded-sm bg-primary px-4 py-1.5 text-xs font-semibold text-background hover:bg-primary-dim disabled:opacity-50"
+            className="adm-press min-h-11 rounded border-[1.5px] border-ink bg-ink px-5 text-small font-semibold text-on-primary disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? "Pricing..." : "Price Option"}
           </button>
@@ -94,14 +94,14 @@ export function OptionsPricer() {
       </Panel>
 
       <Panel title="Pricing Result">
-        {error && <p className="p-3 text-[11px] text-trade-down">{error}</p>}
+        {error && <p className="p-3 text-small text-red-text">{error}</p>}
         {!error && !result && (
-          <p className="p-3 text-[11px] text-on-surface-dim">
+          <p className="p-3 text-small text-graphite">
             Enter parameters and click Price Option.
           </p>
         )}
         {result && (
-          <div className="grid grid-cols-2 gap-3 p-3 text-[11px]">
+          <div className="grid grid-cols-2 gap-3 p-3 text-small">
             <ResultCell label="Price" value={result.price.toFixed(4)} highlight />
             <ResultCell label="Delta" value={result.delta.toFixed(4)} />
             <ResultCell label="Gamma" value={result.gamma.toFixed(4)} />
@@ -127,16 +127,16 @@ function Field({
   step?: number;
 }) {
   return (
-    <div>
-      <label className="mb-1 block text-on-surface-dim">{label}</label>
+    <label className="block">
+      <span className="adm-label mb-1 block">{label}</span>
       <input
         type="number"
         step={step}
         value={value}
         onChange={(e) => onChange(parseFloat(e.target.value))}
-        className="tabular w-full rounded-sm border border-outline bg-surface px-2 py-1 text-on-surface focus:border-primary focus:outline-none"
+        className="tabular h-11 w-full rounded-input border-[1.5px] border-ink bg-surface px-3 text-ink"
       />
-    </div>
+    </label>
   );
 }
 
@@ -150,11 +150,11 @@ function ResultCell({
   highlight?: boolean;
 }) {
   return (
-    <div className="rounded-sm border border-outline-variant bg-surface-container p-2">
-      <p className="text-on-surface-dim">{label}</p>
+    <div className="rounded border border-line bg-paper p-3">
+      <p className="adm-label">{label}</p>
       <p
-        className={`tabular text-base font-semibold ${
-          highlight ? "text-secondary" : "text-on-surface"
+        className={`tabular font-medium ${
+          highlight ? "text-h3 text-ink" : "text-body text-ink"
         }`}
       >
         {value}

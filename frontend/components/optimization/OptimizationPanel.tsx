@@ -44,19 +44,21 @@ export function OptimizationPanel() {
   return (
     <div className="grid h-full grid-cols-1 gap-2 p-2 md:grid-cols-3">
       <Panel title="Universe (cvxpy)">
-        <ul className="p-2 text-[11px]">
+        <ul className="p-2 text-small">
           {(quotes ?? [])
             .filter((q) => q.is_shariah_compliant)
             .map((q) => (
-              <li key={q.symbol} className="flex items-center gap-2 py-1">
-                <input
-                  type="checkbox"
-                  checked={selected.has(q.symbol)}
-                  onChange={() => toggle(q.symbol)}
-                  className="accent-primary"
-                />
-                <span className="text-on-surface">{q.symbol}</span>
-                <span className="text-on-surface-dim">{q.name}</span>
+              <li key={q.symbol}>
+                <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded px-2 hover:bg-raised">
+                  <input
+                    type="checkbox"
+                    checked={selected.has(q.symbol)}
+                    onChange={() => toggle(q.symbol)}
+                    className="h-4 w-4 accent-ink"
+                  />
+                  <span className="font-mono font-medium text-ink">{q.symbol}</span>
+                  <span className="text-graphite">{q.name}</span>
+                </label>
               </li>
             ))}
         </ul>
@@ -64,12 +66,12 @@ export function OptimizationPanel() {
           <button
             onClick={optimize}
             disabled={loading || selected.size < 2}
-            className="rounded-sm bg-primary px-4 py-1.5 text-xs font-semibold text-background hover:bg-primary-dim disabled:opacity-50"
+            className="adm-press min-h-11 rounded border-[1.5px] border-ink bg-ink px-5 text-small font-semibold text-on-primary disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? "Optimizing..." : "Compute Efficient Frontier"}
           </button>
           {selected.size < 2 && (
-            <p className="mt-1 text-[10px] text-on-surface-dim">
+            <p className="mt-2 text-label text-graphite">
               Select at least 2 symbols
             </p>
           )}
@@ -77,9 +79,9 @@ export function OptimizationPanel() {
       </Panel>
 
       <Panel title="Efficient Frontier" className="md:col-span-2">
-        {error && <p className="p-3 text-[11px] text-trade-down">{error}</p>}
+        {error && <p className="p-3 text-small text-red-text">{error}</p>}
         {!error && !result && (
-          <p className="p-3 text-[11px] text-on-surface-dim">
+          <p className="p-3 text-small text-graphite">
             Select holdings and compute the frontier.
           </p>
         )}
@@ -90,9 +92,9 @@ export function OptimizationPanel() {
               maxSharpe={result.max_sharpe}
               minVariance={result.min_variance}
             />
-            <div className="mt-2 grid grid-cols-2 gap-3 text-[11px]">
-              <WeightsCard title="Max Sharpe" point={result.max_sharpe} color="text-secondary" />
-              <WeightsCard title="Min Variance" point={result.min_variance} color="text-trade-up" />
+            <div className="mt-2 grid grid-cols-2 gap-3 text-small">
+              <WeightsCard title="Max Sharpe" point={result.max_sharpe} marker="square" />
+              <WeightsCard title="Min Variance" point={result.min_variance} marker="circle" />
             </div>
           </div>
         )}
@@ -104,21 +106,28 @@ export function OptimizationPanel() {
 function WeightsCard({
   title,
   point,
-  color,
+  marker,
 }: {
   title: string;
   point: OptimizationResult["max_sharpe"];
-  color: string;
+  marker: "circle" | "square";
 }) {
   return (
-    <div className="rounded-sm border border-outline-variant bg-surface-container p-2">
-      <p className={`font-semibold ${color}`}>{title}</p>
-      <p className="tabular text-on-surface-dim">
+    <div className="rounded border border-line bg-paper p-3">
+      <p className="flex items-center gap-2 font-semibold text-ink">
+        {/* Same colour and shape as the point on the chart. */}
+        <span
+          aria-hidden="true"
+          className={`adm-shape ${marker === "circle" ? "adm-shape-circle text-chart-5" : "text-chart-2"}`}
+        />
+        {title}
+      </p>
+      <p className="tabular text-graphite">
         Risk {point.risk.toFixed(3)} · Return {point.expected_return.toFixed(3)}
       </p>
       <ul className="mt-1 space-y-0.5">
         {Object.entries(point.weights).map(([symbol, weight]) => (
-          <li key={symbol} className="tabular flex justify-between text-on-surface">
+          <li key={symbol} className="tabular flex justify-between text-ink">
             <span>{symbol}</span>
             <span>{(weight * 100).toFixed(1)}%</span>
           </li>

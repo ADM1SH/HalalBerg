@@ -4,6 +4,7 @@ the TTL expires pays one refresh and everything else is a fast DB read.
 """
 
 import logging
+import threading
 from concurrent.futures import ThreadPoolExecutor
 
 from django.utils import timezone
@@ -15,6 +16,7 @@ from .symbols import SYMBOLS
 logger = logging.getLogger(__name__)
 
 QUOTE_STALE_SECONDS = PROFILE_CACHE_SECONDS
+_refresh_lock = threading.Lock()
 
 
 def quotes_are_stale() -> bool:
@@ -63,5 +65,15 @@ def refresh_quotes() -> None:
 
 
 def ensure_quotes_fresh() -> None:
-    if quotes_are_stale():
-        refresh_quotes()
+    # Double-checked locking: concurrent requests (multiple browser tabs,
+    # polling panels) can all see stale quotes at once. Without the lock
+    # each one independently launches a full 25-symbol refresh, and since
+    # every Finnhub call shares one rate-limited gate (providers.py), N
+    # redundant concurrent refreshes take N times as long instead of
+    # running (wastefully but no slower) in parallel. The lock makes every
+    # caller but the first just wait for the one refresh already in flight.
+    if not quotes_are_stale():
+        return
+    with _refresh_lock:
+        if quotes_are_stale():
+            refresh_quotes()

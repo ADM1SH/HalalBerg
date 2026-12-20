@@ -1,56 +1,71 @@
+/* Kit tokens (tokens.css) load first, from app/layout.tsx. */
 @import "tailwindcss";
 
 /*
- * HalalBurg Terminal — "Brutalist Terminal" design system (Stitch export).
- * Tailwind v4 is CSS-first: these custom properties become utilities
- * automatically (--color-primary -> bg-primary/text-primary/border-primary).
- * Never reach for generic gray-800/blue-500 — use these semantic tokens.
+ * HalalBurg Terminal: ADM UI Kit v3.0 "Archive".
+ * The colours, fonts, radii and shadows below read the kit variables in tokens.css,
+ * so the dark theme follows data-theme="dark" on <html>.
+ * Use only these kit names (paper, surface, ink, line, blue, green, red-text, chart-1...).
  */
-:root {
-  --color-background: #000000;
-  --color-surface: #000000;
-  --color-surface-container-lowest: #0e0e0e;
-  --color-surface-container: #1b1c1c;
-  --color-surface-container-high: #2a2a2a;
-
-  --color-primary: #eaffde;
-  --color-primary-dim: #a8d99a;
-  --color-secondary: #ffba20;
-  --color-secondary-dim: #b3800a;
-
-  --color-on-surface: #e4e2e1;
-  --color-on-surface-dim: #84967c;
-  --color-outline: #333333;
-  --color-outline-variant: #222222;
-
-  --color-trade-up: #00ff00;
-  --color-trade-down: #ff0000;
-  --color-trade-neutral: #84967c;
-}
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {
-  --color-background: var(--color-background);
-  --color-surface: var(--color-surface);
-  --color-surface-container-lowest: var(--color-surface-container-lowest);
-  --color-surface-container: var(--color-surface-container);
-  --color-surface-container-high: var(--color-surface-container-high);
+  --color-*: initial;
+  --color-paper: var(--adm-paper);
+  --color-surface: var(--adm-surface);
+  --color-raised: var(--adm-raised);
+  --color-ink: var(--adm-ink);
+  --color-graphite: var(--adm-graphite);
+  --color-line: var(--adm-line);
+  --color-red: var(--adm-red);
+  --color-red-text: var(--adm-red-text);
+  --color-on-red: var(--adm-on-red);
+  --color-blue: var(--adm-blue);
+  --color-yellow: var(--adm-yellow);
+  --color-yellow-text: var(--adm-yellow-text);
+  --color-yellow-tint: var(--adm-yellow-tint);
+  --color-green: var(--adm-green);
+  --color-on-primary: var(--adm-on-primary);
+  --color-focus: var(--adm-focus);
+  --color-code: var(--adm-code-bg);
+  --color-code-fg: var(--adm-code-fg);
+  --color-chart-1: var(--adm-chart-1);
+  --color-chart-2: var(--adm-chart-2);
+  --color-chart-3: var(--adm-chart-3);
+  --color-chart-4: var(--adm-chart-4);
+  --color-chart-5: var(--adm-chart-5);
 
-  --color-primary: var(--color-primary);
-  --color-primary-dim: var(--color-primary-dim);
-  --color-secondary: var(--color-secondary);
-  --color-secondary-dim: var(--color-secondary-dim);
+  --font-display: var(--adm-font-display);
+  --font-sans: var(--adm-font-body);
+  --font-mono: var(--adm-font-mono);
 
-  --color-on-surface: var(--color-on-surface);
-  --color-on-surface-dim: var(--color-on-surface-dim);
-  --color-outline: var(--color-outline);
-  --color-outline-variant: var(--color-outline-variant);
+  --text-label: 12px;
+  --text-label--line-height: 16px;
+  --text-small: 14px;
+  --text-small--line-height: 20px;
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+  --text-h3: 20px;
+  --text-h3--line-height: 28px;
+  --text-h2: 28px;
+  --text-h2--line-height: 36px;
+  --text-h1: 40px;
+  --text-h1--line-height: 48px;
 
-  --color-trade-up: var(--color-trade-up);
-  --color-trade-down: var(--color-trade-down);
-  --color-trade-neutral: var(--color-trade-neutral);
+  --radius-*: initial;
+  --radius: var(--adm-radius);
+  --radius-sm: var(--adm-radius);
+  --radius-input: var(--adm-radius-input);
 
-  --font-sans: var(--font-jetbrains-mono);
-  --font-mono: var(--font-jetbrains-mono);
+  --shadow-*: initial;
+  --shadow-card: var(--adm-shadow);
+  --shadow-card-hover: var(--adm-shadow-hover);
+  --shadow-press: var(--adm-press);
+  --shadow-float: var(--adm-elev-float);
+
+  /* Kit motion. tokens.css sets these to 0 under prefers-reduced-motion. */
+  --default-transition-duration: var(--adm-dur-2);
+  --default-transition-timing-function: var(--adm-ease);
 }
 
 html,
@@ -59,28 +74,28 @@ body {
 }
 
 body {
-  background: var(--color-background);
-  color: var(--color-on-surface);
-  font-family: var(--font-sans), ui-monospace, monospace;
+  background: var(--adm-paper);
+  color: var(--adm-ink);
+  font-family: var(--adm-font-body);
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: #00fbfb transparent;
+  scrollbar-color: var(--adm-graphite) transparent;
 }
 
 ::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #00fbfb;
+  background-color: var(--adm-graphite);
   border-radius: 0;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-outline-variant);
+  background: var(--adm-paper);
 }
 
 .terminal-grid {
@@ -93,8 +108,56 @@ body {
 }
 
 .tabular {
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--adm-font-mono);
   font-variant-numeric: tabular-nums;
+}
+
+/* Kit label: mono, uppercase, navy. */
+.adm-label {
+  font-family: var(--adm-font-mono);
+  font-size: var(--adm-text-label);
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--adm-blue);
+}
+
+/* Press: 1 px down plus the inset press line. Disabled buttons do not move. */
+.adm-press {
+  transition: transform var(--adm-dur-1) var(--adm-ease), box-shadow var(--adm-dur-1) var(--adm-ease);
+}
+
+.adm-press:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: var(--adm-press);
+}
+
+/* Status shapes: success circle, warning triangle, error square. Always next to a text label. */
+.adm-shape {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  background: currentColor;
+}
+
+.adm-shape-circle {
+  border-radius: 999px;
+}
+
+.adm-shape-square {
+  border-radius: 0;
+}
+
+.adm-shape-triangle {
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.adm-shape-diamond {
+  width: 9px;
+  height: 9px;
+  transform: rotate(45deg);
 }
 
 @keyframes ticker {
@@ -110,16 +173,27 @@ body {
   animation: ticker 60s linear infinite;
 }
 
-.material-symbols-outlined {
-  font-family: "Material Symbols Outlined";
-  font-weight: normal;
-  font-style: normal;
-  font-size: 20px;
-  line-height: 1;
-  letter-spacing: normal;
-  text-transform: none;
-  white-space: nowrap;
-  word-wrap: normal;
-  direction: ltr;
-  -webkit-font-smoothing: antialiased;
+/* Hover or focus stops the headline band so it can be read. */
+.ticker-band:hover .animate-ticker,
+.ticker-band:focus-within .animate-ticker {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker {
+    animation: none;
+  }
+}
+
+/* ADM UI Kit v3.0 theme button (pack theme-toggle.css). */
+.theme-toggle { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 12px; border: var(--adm-stroke) solid var(--adm-ink); border-radius: var(--adm-radius); background: transparent; color: var(--adm-ink); font: 600 14px/1 var(--adm-font-body); cursor: pointer; }
+.theme-toggle svg, .theme-toggle .t-light { display: none; }
+:root[data-theme="dark"] .theme-toggle .t-dark { display: none; }
+:root[data-theme="dark"] .theme-toggle .t-light { display: inline; }
+@media (max-width: 900px) {
+  .theme-toggle { width: 44px; padding: 0; }
+  .theme-toggle .i-moon { display: block; }
+  :root[data-theme="dark"] .theme-toggle .i-moon { display: none; }
+  :root[data-theme="dark"] .theme-toggle .i-sun { display: block; }
+  .theme-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }

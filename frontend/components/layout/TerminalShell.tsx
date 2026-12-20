@@ -5,12 +5,12 @@ import { NewsTicker } from "./NewsTicker";
 
 export function TerminalShell({ children }: { children: ReactNode }) {
   return (
-    <div className="flex h-screen w-screen flex-col overflow-hidden bg-background">
+    <div className="flex h-screen w-screen flex-col overflow-hidden bg-paper text-ink">
       <TopNavBar />
       <NewsTicker />
       <div className="flex min-h-0 flex-1">
         <SideNavBar />
-        <main className="min-w-0 flex-1 overflow-auto">{children}</main>
+        <main className="adm-grid min-w-0 flex-1 overflow-auto bg-paper">{children}</main>
       </div>
     </div>
   );

@@ -8,6 +8,7 @@ liquid-assets/market-cap.
 """
 
 import logging
+import threading
 from concurrent.futures import ThreadPoolExecutor
 
 from django.utils import timezone
@@ -22,6 +23,7 @@ from .models import ShariahAssessment
 logger = logging.getLogger(__name__)
 
 ASSESSMENT_STALE_SECONDS = 6 * 60 * 60
+_refresh_lock = threading.Lock()
 
 EXCLUDED_INDUSTRIES = {
     "Banking",
@@ -138,5 +140,8 @@ def refresh_assessments() -> None:
 
 
 def ensure_assessments_fresh() -> None:
-    if assessments_are_stale():
-        refresh_assessments()
+    if not assessments_are_stale():
+        return
+    with _refresh_lock:
+        if assessments_are_stale():
+            refresh_assessments()

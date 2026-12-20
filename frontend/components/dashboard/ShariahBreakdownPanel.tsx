@@ -4,6 +4,7 @@ import { api } from "@/lib/api";
 import { usePolling } from "@/lib/usePolling";
 import type { Quote } from "@/lib/types";
 import { Panel } from "@/components/ui/Panel";
+import { StatusShape } from "@/components/ui/StatusBadge";
 
 export function ShariahBreakdownPanel() {
   const { data } = usePolling<Quote[]>(
@@ -20,16 +21,23 @@ export function ShariahBreakdownPanel() {
   const circumference = 2 * Math.PI * radius;
   const offset = circumference * (1 - compliantPct / 100);
 
+  // This chart shows status, so it uses the status colours. The legend adds the kit shapes.
   return (
     <Panel title="Shariah Compliance" className="h-full">
       <div className="flex h-full items-center justify-center gap-4 p-3">
-        <svg width="100" height="100" viewBox="0 0 100 100">
+        <svg
+          width="100"
+          height="100"
+          viewBox="0 0 100 100"
+          role="img"
+          aria-label={`${compliantPct.toFixed(0)}% compliant`}
+        >
           <circle
             cx="50"
             cy="50"
             r={radius}
             fill="none"
-            stroke="var(--color-trade-down)"
+            stroke="var(--adm-red)"
             strokeWidth="12"
           />
           <circle
@@ -37,29 +45,34 @@ export function ShariahBreakdownPanel() {
             cy="50"
             r={radius}
             fill="none"
-            stroke="var(--color-trade-up)"
+            stroke="var(--adm-green)"
             strokeWidth="12"
             strokeDasharray={circumference}
             strokeDashoffset={offset}
             transform="rotate(-90 50 50)"
-            strokeLinecap="round"
           />
           <text
             x="50"
-            y="54"
+            y="56"
             textAnchor="middle"
-            className="tabular"
-            fill="var(--color-on-surface)"
+            fill="var(--adm-ink)"
+            fontFamily="var(--adm-font-mono)"
             fontSize="18"
-            fontWeight="600"
+            fontWeight="500"
           >
             {compliantPct.toFixed(0)}%
           </text>
         </svg>
-        <div className="text-[11px]">
-          <p className="text-trade-up">● Compliant ({compliant})</p>
-          <p className="text-trade-down">● Non-compliant ({total - compliant})</p>
-          <p className="mt-1 text-on-surface-dim">{total} tracked</p>
+        <div className="space-y-1 text-small">
+          <p className="flex items-center gap-2 text-green">
+            <StatusShape status="compliant" />
+            Compliant ({compliant})
+          </p>
+          <p className="flex items-center gap-2 text-red-text">
+            <StatusShape status="non_compliant" />
+            Non-compliant ({total - compliant})
+          </p>
+          <p className="mt-1 font-mono text-label uppercase tracking-[0.06em] text-graphite">{total} tracked</p>
         </div>
       </div>
     </Panel>

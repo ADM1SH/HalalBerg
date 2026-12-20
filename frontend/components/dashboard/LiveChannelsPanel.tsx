@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Panel } from "@/components/ui/Panel";
+import { Button } from "@/components/ui/Button";
 
 // Real, verified YouTube channel IDs — the /embed/live_stream?channel=
 // format always resolves to whatever that channel is currently
@@ -20,25 +21,22 @@ export function LiveChannelsPanel() {
       title="Live Channels"
       className="h-full"
       accessory={
-        <div className="flex gap-1">
+        <div className="flex flex-wrap gap-2">
           {CHANNELS.map((c) => (
-            <button
+            <Button
               key={c.id}
+              size="sm"
+              variant={channel.id === c.id ? "ghostActive" : "ghost"}
               onClick={() => setChannel(c)}
-              className={`rounded-sm px-2 py-0.5 text-[10px] uppercase tracking-wide ${
-                channel.id === c.id
-                  ? "bg-primary text-background"
-                  : "text-on-surface-dim hover:text-on-surface"
-              }`}
             >
               {c.label}
-            </button>
+            </Button>
           ))}
         </div>
       }
     >
       <div className="flex h-full flex-col">
-        <div className="aspect-video w-full bg-black">
+        <div className="aspect-video w-full bg-code">
           <iframe
             key={channel.id}
             src={`https://www.youtube.com/embed/live_stream?channel=${channel.id}`}
@@ -48,13 +46,13 @@ export function LiveChannelsPanel() {
             allowFullScreen
           />
         </div>
-        <p className="p-2 text-[10px] text-outline">
+        <p className="p-2 text-label text-graphite">
           Live channel embeds inspired by{" "}
           <a
             href="https://github.com/koala73/worldmonitor"
             target="_blank"
             rel="noopener noreferrer"
-            className="underline"
+            className="text-blue underline"
           >
             World Monitor
           </a>{" "}

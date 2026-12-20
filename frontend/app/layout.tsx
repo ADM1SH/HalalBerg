@@ -1,17 +1,17 @@
-import type { Metadata } from "next";
-import { JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 import { TerminalShell } from "@/components/layout/TerminalShell";
+// Kit tokens first: their Google Fonts @import must stay at the top of the CSS.
+import "./tokens.css";
 import "./globals.css";
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-});
 
 export const metadata: Metadata = {
   title: "HalalBurg Terminal",
   description: "Shariah-compliant financial analysis and portfolio terminal",
+};
+
+// Browser bar colour. theme.js changes it when the theme changes.
+export const viewport: Viewport = {
+  themeColor: "#F4F1E8",
 };
 
 export default function RootLayout({
@@ -20,12 +20,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${jetbrainsMono.variable} h-full antialiased`}>
+    // theme.js sets data-theme on <html> before React hydrates.
+    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
       <head>
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-        />
+        {/* The theme must apply before the first paint, so this script is not async. */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script src="/theme.js" />
       </head>
       <body className="h-full">
         <TerminalShell>{children}</TerminalShell>

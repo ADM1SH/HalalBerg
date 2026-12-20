@@ -1,5 +1,8 @@
 "use client";
 
+import { Input } from "@/components/ui/Input";
+import { Select } from "@/components/ui/Select";
+
 export interface ScreenerFilterState {
   search: string;
   status: "" | "compliant" | "non_compliant" | "questionable";
@@ -16,38 +19,37 @@ export function ScreenerFilters({
   sectors: string[];
 }) {
   return (
-    <div className="flex flex-wrap items-center gap-2 border-b border-outline-variant bg-surface-container-lowest p-2">
-      <input
+    <div className="flex flex-wrap items-center gap-2 border-b border-line bg-surface p-2">
+      <Input
         type="text"
         placeholder="Search symbol or name..."
+        aria-label="Search symbol or name"
         value={value.search}
         onChange={(e) => onChange({ ...value, search: e.target.value })}
-        className="w-56 rounded-sm border border-outline bg-surface px-2 py-1 text-xs text-on-surface placeholder:text-on-surface-dim focus:border-primary focus:outline-none"
+        className="w-full sm:w-64"
       />
-      <select
+      <Select
         value={value.status}
+        aria-label="Compliance status"
         onChange={(e) =>
           onChange({ ...value, status: e.target.value as ScreenerFilterState["status"] })
         }
-        className="rounded-sm border border-outline bg-surface px-2 py-1 text-xs text-on-surface focus:border-primary focus:outline-none"
-      >
-        <option value="">All compliance</option>
-        <option value="compliant">Compliant</option>
-        <option value="questionable">Questionable</option>
-        <option value="non_compliant">Non-compliant</option>
-      </select>
-      <select
+        options={[
+          { value: "", label: "All compliance" },
+          { value: "compliant", label: "Compliant" },
+          { value: "questionable", label: "Questionable" },
+          { value: "non_compliant", label: "Non-compliant" },
+        ]}
+      />
+      <Select
         value={value.sector}
+        aria-label="Sector"
         onChange={(e) => onChange({ ...value, sector: e.target.value })}
-        className="rounded-sm border border-outline bg-surface px-2 py-1 text-xs text-on-surface focus:border-primary focus:outline-none"
-      >
-        <option value="">All sectors</option>
-        {sectors.map((s) => (
-          <option key={s} value={s}>
-            {s}
-          </option>
-        ))}
-      </select>
+        options={[
+          { value: "", label: "All sectors" },
+          ...sectors.map((s) => ({ value: s, label: s })),
+        ]}
+      />
     </div>
   );
 }

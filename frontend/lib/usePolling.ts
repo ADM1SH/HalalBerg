@@ -6,6 +6,7 @@ interface PollingState<T> {
   data: T | null;
   error: string | null;
   loading: boolean;
+  refetch: () => void;
 }
 
 export function usePolling<T>(
@@ -15,6 +16,7 @@ export function usePolling<T>(
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [refetchTick, setRefetchTick] = useState(0);
   const fetcherRef = useRef(fetcher);
   fetcherRef.current = fetcher;
 
@@ -46,7 +48,7 @@ export function usePolling<T>(
       controller.abort();
       clearInterval(id);
     };
-  }, [intervalMs]);
+  }, [intervalMs, refetchTick]);
 
-  return { data, error, loading };
+  return { data, error, loading, refetch: () => setRefetchTick((t) => t + 1) };
 }

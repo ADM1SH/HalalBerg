@@ -1,0 +1,279 @@
+/* ADM UI Kit v3.0 "Archive" tokens. Import once at the app root.
+   One design in light and dark: Utopian editorial on a Blueprint drafting sheet.
+   Light is the default. Set data-theme="dark" on <html> for dark. */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Jost:wght@500;600;700&display=swap');
+
+:root {
+  --adm-paper: #F4F1E8;
+  --adm-surface: #FFFEFA;
+  --adm-raised: #E8E3D5;
+  --adm-ink: #13211D;
+  --adm-graphite: #4A5551;
+  --adm-line: #D2CBB8;
+  --adm-red: #C81E1E;
+  --adm-red-text: #A91B1B;
+  --adm-on-red: #FFFFFF;
+  --adm-blue: #1E3A8A;
+  --adm-yellow: #D99A1E;
+  --adm-yellow-text: #7F5700;
+  --adm-yellow-tint: #FBF1D6;
+  --adm-green: #1B5E40;
+  --adm-on-primary: #FFFEFA;
+  --adm-focus: #1E3A8A;
+
+  --adm-chart-1: #2D5BC4;
+  --adm-chart-2: #B07D00;
+  --adm-chart-3: #7A52B8;
+  --adm-chart-4: #D7261E;
+  --adm-chart-5: #00897B;
+
+  --adm-font-display: 'Jost', system-ui, sans-serif;
+  --adm-font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --adm-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --adm-text-display: 64px;
+  --adm-text-h1: 40px;
+  --adm-text-h2: 28px;
+  --adm-text-h3: 20px;
+  --adm-text-body: 16px;
+  --adm-text-small: 14px;
+  --adm-text-label: 12px;
+
+  --adm-s-1: 4px;
+  --adm-s-2: 8px;
+  --adm-s-3: 12px;
+  --adm-s-4: 16px;
+  --adm-s-5: 24px;
+  --adm-s-6: 32px;
+  --adm-s-7: 48px;
+  --adm-s-8: 64px;
+  --adm-s-9: 96px;
+
+  --adm-r-0: 0;
+  --adm-r-1: 2px;
+  --adm-r-full: 999px;
+  --adm-radius: 2px;
+  --adm-radius-input: 2px;
+  --adm-stroke: 1.5px;
+  --adm-hairline: 1px;
+  --adm-touch: 44px;
+
+  /* Card depth: a 2 px paper-stack line. Hover raises it to 4 px. */
+  --adm-shadow: 0 2px 0 rgba(19, 33, 29, 0.12);
+  --adm-shadow-hover: 0 4px 0 rgba(19, 33, 29, 0.16);
+
+  /* Drafting grid on paper only. Cards, inputs and code stay solid. */
+  --adm-grid: rgba(210, 203, 184, 0.55);
+  --adm-grid-size: 24px;
+
+  /* Aero accents: optional data and hero highlights. Text tokens pass 4.5:1 on paper, surface and raised. */
+  --adm-aero-sky: #8CCBEB;
+  --adm-aero-sky-text: #0A5F8F;
+  --adm-aero-sky-tint: #F0F8FD;
+  --adm-aero-leaf: #9ED49A;
+  --adm-aero-leaf-text: #2E6B1F;
+  --adm-aero-leaf-tint: #EFF7EC;
+
+  /* Glass: floating and sticky layers only (nav bar, command palette, modal). Never on body cards. */
+  --adm-glass-bg: rgba(244, 241, 232, 0.9);
+  --adm-glass-border: rgba(19, 33, 29, 0.14);
+  --adm-glass-blur: 8px;
+  --adm-glass-fallback: #FFFEFA;
+  --adm-elev-float: 0 12px 32px rgba(19, 33, 29, 0.16);
+
+  /* Bevel: the lab Tactile button only. Buttons have no bevel. */
+  --adm-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -3px 0 rgba(0, 0, 0, 0.32);
+  --adm-bevel-pressed: inset 0 3px 0 rgba(0, 0, 0, 0.32);
+  --adm-press: inset 0 2px 0 rgba(0, 0, 0, 0.25);
+
+  /* Foil: one featured card per view. */
+  --adm-foil: conic-gradient(from 210deg, #4F8FE0, #3BB08C, #D4A62A, #E07A95, #4F8FE0);
+  --adm-foil-glint: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.6) 50%, transparent 60%);
+
+  /* Editorial */
+  --adm-measure: 66ch;
+  --adm-measure-min: 50ch;
+  --adm-measure-max: 75ch;
+  --adm-leading-body: 1.5;
+  --adm-leading-tight: 1.1;
+  --adm-cite-bg: var(--adm-raised);
+
+  /* Code blocks keep the night colours in both themes (15.58:1). */
+  --adm-code-bg: #0C1826;
+  --adm-code-fg: #EAF0F6;
+
+  /* Motion */
+  --adm-dur-1: 120ms;
+  --adm-dur-2: 200ms;
+  --adm-dur-3: 320ms;
+  --adm-ease: cubic-bezier(0.2, 0, 0, 1);
+  --adm-ease-detent: cubic-bezier(0.3, 1.4, 0.5, 1);
+  --adm-hold: 1200ms;
+  --adm-scramble: 480ms;
+  --adm-trace: 1600ms;
+}
+
+:root[data-theme="dark"] {
+  --adm-paper: #0C1826;
+  --adm-surface: #132235;
+  --adm-raised: #1C2E45;
+  --adm-ink: #EAF0F6;
+  --adm-graphite: #9DABBD;
+  --adm-line: #2A3D55;
+  --adm-red: #FF6B5E;
+  --adm-red-text: #FF6B5E;
+  --adm-on-red: #0C1826;
+  --adm-blue: #7FB0FF;
+  --adm-yellow: #F2C14E;
+  --adm-yellow-text: #F2C14E;
+  --adm-yellow-tint: #2A2614;
+  --adm-green: #5FD39A;
+  --adm-on-primary: #0C1826;
+  --adm-focus: #7FB0FF;
+  --adm-chart-1: #4F7FE8;
+  --adm-chart-2: #B88A00;
+  --adm-chart-3: #9A6FE0;
+  --adm-chart-4: #E8483A;
+  --adm-chart-5: #13A090;
+  --adm-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+  --adm-shadow-hover: 0 4px 0 rgba(0, 0, 0, 0.45);
+  --adm-grid: rgba(42, 61, 85, 0.55);
+  --adm-aero-sky: #6CC4F0;
+  --adm-aero-sky-text: #6CC4F0;
+  --adm-aero-sky-tint: #10232E;
+  --adm-aero-leaf: #8FD67F;
+  --adm-aero-leaf-text: #8FD67F;
+  --adm-aero-leaf-tint: #15241A;
+  --adm-glass-bg: rgba(12, 24, 38, 0.9);
+  --adm-glass-border: rgba(234, 240, 246, 0.14);
+  --adm-glass-fallback: #132235;
+  --adm-elev-float: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --adm-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -3px 0 rgba(0, 0, 0, 0.28);
+  --adm-bevel-pressed: inset 0 3px 0 rgba(0, 0, 0, 0.28);
+  --adm-press: inset 0 2px 0 rgba(0, 0, 0, 0.4);
+  --adm-foil: conic-gradient(from 210deg, #6FA8F5, #6FD9B4, #E8C96A, #E890A6, #6FA8F5);
+  --adm-foil-glint: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.35) 50%, transparent 60%);
+}
+
+body {
+  margin: 0;
+  background-color: var(--adm-paper);
+  color: var(--adm-ink);
+  font-family: var(--adm-font-body);
+  font-size: var(--adm-text-body);
+  line-height: 1.5;
+}
+
+:focus-visible {
+  outline: 2px solid var(--adm-focus);
+  outline-offset: 2px;
+}
+
+/* Drafting grid: put it on the page background. */
+.adm-grid {
+  background-image: linear-gradient(var(--adm-grid) 1px, transparent 1px), linear-gradient(90deg, var(--adm-grid) 1px, transparent 1px);
+  background-size: var(--adm-grid-size) var(--adm-grid-size);
+}
+
+/* Crosshair ticks: top-left and bottom-right corners of a featured or project card. */
+.adm-ticks {
+  position: relative;
+}
+
+.adm-ticks::before,
+.adm-ticks::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: var(--adm-stroke) solid var(--adm-blue);
+  pointer-events: none;
+}
+
+.adm-ticks::before {
+  left: -6px;
+  top: -6px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.adm-ticks::after {
+  right: -6px;
+  bottom: -6px;
+  border-left: 0;
+  border-top: 0;
+}
+
+.adm-glass {
+  background: var(--adm-glass-fallback);
+  border: var(--adm-hairline) solid var(--adm-glass-border);
+  box-shadow: var(--adm-elev-float);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .adm-glass {
+    background: var(--adm-glass-bg);
+    -webkit-backdrop-filter: blur(var(--adm-glass-blur)) saturate(1.4);
+    backdrop-filter: blur(var(--adm-glass-blur)) saturate(1.4);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .adm-glass {
+    background: var(--adm-glass-fallback);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+.adm-bevel {
+  box-shadow: var(--adm-bevel);
+  transition: box-shadow var(--adm-dur-1) var(--adm-ease), transform var(--adm-dur-1) var(--adm-ease);
+}
+
+.adm-bevel:active {
+  box-shadow: var(--adm-bevel-pressed);
+  transform: translateY(1px);
+}
+
+.adm-foil {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: var(--adm-radius);
+  background: linear-gradient(var(--adm-surface), var(--adm-surface)) padding-box, var(--adm-foil) border-box;
+}
+
+.adm-foil::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--adm-foil-glint);
+  background-size: 250% 100%;
+  background-position: 120% 0;
+  transition: background-position var(--adm-dur-3) var(--adm-ease);
+}
+
+.adm-foil:hover::after {
+  background-position: -20% 0;
+}
+
+.adm-measure {
+  max-width: var(--adm-measure);
+  line-height: var(--adm-leading-body);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --adm-dur-1: 0ms;
+    --adm-dur-2: 0ms;
+    --adm-dur-3: 0ms;
+    --adm-scramble: 0ms;
+    --adm-trace: 0ms;
+  }
+
+  .adm-foil::after {
+    display: none;
+  }
+}

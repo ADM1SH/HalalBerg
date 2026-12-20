@@ -13,7 +13,7 @@ export function TickerTape() {
 
   if (error) {
     return (
-      <div className="flex h-8 shrink-0 items-center border-b border-outline-variant bg-surface-container-lowest px-3 text-[11px] text-trade-down">
+      <div className="flex h-9 shrink-0 items-center border-b border-line bg-surface px-3 text-small text-red-text">
         Market data unavailable — {error}
       </div>
     );
@@ -22,14 +22,14 @@ export function TickerTape() {
   const quotes = data ?? [];
 
   return (
-    <div className="flex h-8 shrink-0 items-center gap-6 overflow-x-auto border-b border-outline-variant bg-surface-container-lowest px-3 text-[11px] tabular">
+    <div className="flex h-9 shrink-0 items-center gap-6 overflow-x-auto border-b border-line bg-surface px-3 text-small tabular">
       {quotes.length === 0 && (
-        <span className="text-on-surface-dim">Loading ticker...</span>
+        <span className="text-graphite">Loading ticker...</span>
       )}
       {quotes.map((q) => (
         <div key={q.symbol} className="flex shrink-0 items-center gap-1.5">
-          <span className="font-semibold text-on-surface">{q.symbol}</span>
-          <span className="text-on-surface-dim">{q.price.toFixed(2)}</span>
+          <span className="font-medium text-ink">{q.symbol}</span>
+          <span className="text-graphite">{q.price.toFixed(2)}</span>
           <PriceChange change={q.change} changePercent={q.change_percent} compact />
         </div>
       ))}
