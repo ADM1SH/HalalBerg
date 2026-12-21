@@ -1,6 +1,6 @@
 // Runs before paint: applies the saved theme (localStorage 'theme'). Light is the default. The OS setting is not used.
 // Wires #theme-toggle. Listen for the "adm:look" event (detail.theme) to redraw canvases or charts.
-// ADM UI Kit v3.0. Load it in <head> without defer, so the theme is set before the first paint.
+// ADM UI Kit v3.1.1. Load it in <head> without defer, so the theme is set before the first paint.
 (function () {
   var root = document.documentElement;
   var COLOR = { light: '#F4F1E8', dark: '#0C1826' };

@@ -10,7 +10,7 @@ export function TerminalShell({ children }: { children: ReactNode }) {
       <NewsTicker />
       <div className="flex min-h-0 flex-1">
         <SideNavBar />
-        <main className="adm-grid min-w-0 flex-1 overflow-auto bg-paper">{children}</main>
+        <main className="adm-grid adm-paper-grain min-w-0 flex-1 overflow-auto bg-paper">{children}</main>
       </div>
     </div>
   );
